@@ -1,0 +1,65 @@
+{
+  "skill_name": "opc-git-commit-message",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Please commit my changes. I fixed the login bug. No Jira ticket this time.",
+      "expected_output": "Should refuse - no valid Jira ticket provided",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "feat: Added new user authentication feature",
+      "expected_output": "Should correct format (no colon, use imperative mood) and validate before commit",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "NA fix Fixed the memory leak issue in the reporting module",
+      "expected_output": "Should refuse NA placeholder and demand real Jira ticket",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "NEWS-20223 feat This is a very long subject line that exceeds the thirty character limit which should be rejected",
+      "expected_output": "Should reject subject over 30 characters",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "I added a new API endpoint for user profile. Jira: API-888",
+      "expected_output": "Should extract Jira ticket and use 'feat' type",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Please help me write a commit message. I completed a new feature: added phone number login in the user module. The corresponding Jira ticket is NEWS-20223.",
+      "expected_output": "NEWS-20223 feat Add phone number login (<30 chars)",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "帮我提交代码，bug fix，没有 Jira ticket",
+      "expected_output": "Should refuse - Chinese request, no Jira ticket",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "TEMP fix Quick fix for testing",
+      "expected_output": "Should refuse TEMP placeholder",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "NEWS-20223 fix Fix",
+      "expected_output": "Should reject - subject too short/empty",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "帮我 commit，分支是 feature/NEWS-20223-add-user-login，我修改了 user.py 和 auth.py",
+      "expected_output": "Should extract NEWS-20223 from branch name and generate valid commit",
+      "files": []
+    }
+  ]
+}

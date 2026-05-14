@@ -1,0 +1,65 @@
+{
+  "skill_name": "opc-gitlab-mr",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "List all opened MRs in project 10jqka/content/zixun/page/linkcode that contain the keyword \"bugfix\", limit to 10 results",
+      "expected_output": "JSON output containing project_id and list of MRs",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "Get MR #42 details for project 10jqka/content/zixun/page/linkcode, including the diff changes and all existing comments",
+      "expected_output": "JSON output containing mr details, changes, and notes",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Add a batch of review comments to MR #42 in project 10jqka/content/zixun/page/linkcode: 2 inline comments on src/index.js lines 42 and 55, plus 1 general comment saying \"Overall LGTM, minor suggestions provided\"",
+      "expected_output": "JSON output containing batch_results with success/failure status",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Create a new MR in project 10jqka/content/zixun/page/linkcode with source branch \"feature-xyz\", target branch \"dev\", title \"feat: add user authentication\", description \"## Changes\\n\\n- Add JWT authentication\\n- Add login endpoint\", and labels \"feature,auth\"",
+      "expected_output": "JSON output containing the created MR with id, iid, title, state, web_url",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Approve MR #42 in project 10jqka/content/zixun/page/linkcode",
+      "expected_output": "JSON output indicating approval was successful",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Merge MR #42 in project 10jqka/content/zixun/page/linkcode with squash option enabled",
+      "expected_output": "JSON output indicating merge was successful",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Close MR #42 in project 10jqka/content/zixun/page/linkcode",
+      "expected_output": "JSON output indicating MR was closed",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Update MR #42 in project 10jqka/content/zixun/page/linkcode: change title to \"fix: resolve authentication bug\", add label \"urgent\", remove label \"draft\"",
+      "expected_output": "JSON output containing the updated MR",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "View CI/CD pipelines for MR #42 in project 10jqka/content/zixun/page/linkcode",
+      "expected_output": "JSON output containing pipelines array with id, status, ref, sha",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "View commit history for MR #42 in project 10jqka/content/zixun/page/linkcode",
+      "expected_output": "JSON output containing commits array with id, title, author_name, created_at",
+      "files": []
+    }
+  ]
+}

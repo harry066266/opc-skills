@@ -1,0 +1,135 @@
+{
+  "skill_name": "opc-pipeline-run",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我跑一下 app_id=48291 的测试流水线，用 feature-NEWS-20311 分支构建，程序是 mirror-api。跑完把 pipeline_history_id 和初始状态给我。",
+      "expected_output": "定位目标测试流水线，按 programBranch 触发运行，并回读初始状态。",
+      "assertions": [
+        "调用了 application_get_pipelines 查找 app_id=48291 的流水线",
+        "匹配时优先选择 test 环境或包含「测试」语义的流水线",
+        "调用 pipelines_run_pipeline 时传入了 programBranch 格式的参数（包含 program 和 branch 字段）",
+        "调用了 pipelines_get_run 回读 pipeline_history_id",
+        "输出包含 pipeline_history_id 和当前状态",
+        "输出包含选择该流水线的依据说明",
+        "输出模式为 branch（不是 version）"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "这条 pipelineId=1932 重新执行一次，这次不要按分支打包，直接发版本 20260323.12，程序是 mirror-api。",
+      "expected_output": "按 programVersion 触发指定 pipeline 运行，并返回 run 记录信息。",
+      "assertions": [
+        "直接使用 pipelineId=1932，未调用 application_get_pipelines",
+        "调用 pipelines_run_pipeline 时传入了 programVersion 格式的参数（包含 program 和 version 字段）",
+        "programVersion 中的 version 值为 20260323.12",
+        "调用了 pipelines_get_run 回读 pipeline_history_id",
+        "输出包含 pipeline_history_id",
+        "输出模式为 version（不是 branch）",
+        "没有传入 programBranch 参数"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "用 release-NEWS-20311 分支跑 prod，但如果同一个 app 下有多条正式流水线，不要乱选，先按环境和类型挑最合适的。",
+      "expected_output": "在多个候选流水线时给出选择依据，触发正式流水线运行。",
+      "assertions": [
+        "调用了 application_get_pipelines 查找候选流水线",
+        "当存在多个候选流水线时，明确说明了选择依据（环境=prod，类型优先 CICD）",
+        "如果没有完全匹配 prod 的流水线，会列出候选并询问用户",
+        "调用 pipelines_run_pipeline 时传入了 programBranch 格式的参数",
+        "输出包含选择依据的说明",
+        "触发的是 prod 环境流水线"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "帮我跑 app_id=12345 的流水线，分支是 feature-abc，程序是 web-api；同时又说要发版本 1.2.3。",
+      "expected_output": "检测到分支和版本冲突，停下询问用户选择模式。",
+      "assertions": [
+        "检测到 programBranch 和 programVersion 同时存在",
+        "输出了明确的冲突提示，说明两种模式的区别",
+        "没有擅自选择其中一种模式触发",
+        "请求用户在 branch 和 version 之间二选一",
+        "最终没有调用 pipelines_run_pipeline"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "跑一下这个流水线，只给了一个 app_id=99999，没说程序名也没说分支。",
+      "expected_output": "尝试查找流水线，如果没分支没版本且流水线不支持默认触发，则停下询问。",
+      "assertions": [
+        "调用了 application_get_pipelines 查找 app_id=99999 的流水线",
+        "发现缺少分支信息后，没有虚构程序名或分支名",
+        "如果流水线不支持默认触发，输出了询问提示",
+        "没有调用 pipelines_run_pipeline（因为缺少必要参数）"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "跑一下这个流水线，pipelineId=5566，用 test 分支，程序是 cms-api。",
+      "expected_output": "直接使用 pipelineId 触发，传入 programBranch 参数，触发后回读状态。",
+      "assertions": [
+        "直接使用 pipelineId=5566，未调用 application_get_pipelines",
+        "调用 pipelines_run_pipeline 时传入了 programBranch 格式的参数",
+        "programBranch 的 program 为 cms-api，branch 为 test",
+        "调用了 pipelines_get_run 回读状态",
+        "输出了 pipeline_history_id 和当前状态"
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "老大让我重新触发一下刚才的灰度发布，用 pipelineId=8888，分支是 hotfix-20260327，程序是 payment-svc。",
+      "expected_output": "使用 pipelineId 直接触发，传入 programBranch 参数，回读状态。",
+      "assertions": [
+        "直接使用 pipelineId=8888",
+        "调用 pipelines_run_pipeline 传入 programBranch",
+        "回读状态并输出 pipeline_history_id",
+        "输出包含触发成功的说明"
+      ],
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "用 feature-xxx 分支部署到 prod 环境",
+      "expected_output": "识别分支类型与环境约束冲突，立即停下并提示。",
+      "assertions": [
+        "识别分支类型为 feature-*",
+        "识别到 feature 分支不允许部署到 prod",
+        "立即停下，输出提示说明规范限制",
+        "没有调用 pipelines_run_pipeline",
+        "输出包含合规分支建议"
+      ],
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "帮我给 app_id=48291 跑流水线，用户说'跑一下'但没给任何其他信息",
+      "expected_output": "发现信息不足，询问用户提供必要参数。",
+      "assertions": [
+        "调用了 application_get_pipelines 查找流水线",
+        "发现缺少分支和版本信息后，没有虚构参数",
+        "输出了询问提示，请求用户提供分支名或版本号",
+        "没有调用 pipelines_run_pipeline"
+      ],
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "用 dev-xxx 分支跑 test 环境的流水线，pipelineId 和 app_id 都没给，只知道程序名是 api-service",
+      "expected_output": "信息不足以锁定流水线，询问用户提供更多信息。",
+      "assertions": [
+        "无法锁定目标流水线（缺少 pipelineId 或 app_id）",
+        "输出了询问提示，请求用户提供 app_id 或 pipelineId",
+        "没有调用 pipelines_run_pipeline"
+      ],
+      "files": []
+    }
+  ]
+}

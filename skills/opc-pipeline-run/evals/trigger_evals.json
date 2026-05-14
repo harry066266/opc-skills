@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "query": "帮我跑一下 app_id=48291 的测试流水线，用 feature-NEWS-20311 分支构建",
+    "should_trigger": true
+  },
+  {
+    "id": 2,
+    "query": "pipelineId=1932 重新执行一次，发版本 20260323.12",
+    "should_trigger": true
+  },
+  {
+    "id": 3,
+    "query": "用 release-NEWS-20311 分支跑 prod",
+    "should_trigger": true
+  },
+  {
+    "id": 4,
+    "query": "触发一下这个流水线的部署",
+    "should_trigger": true
+  },
+  {
+    "id": 5,
+    "query": "再跑一次刚才的构建",
+    "should_trigger": true
+  },
+  {
+    "id": 6,
+    "query": "跑流水线，用 test 分支部署到测试环境",
+    "should_trigger": true
+  },
+  {
+    "id": 7,
+    "query": "按版本发布这个应用，版本是 20260323.12",
+    "should_trigger": true
+  },
+  {
+    "id": 8,
+    "query": "老大让我重新触发一下刚才的灰度发布",
+    "should_trigger": true
+  },
+  {
+    "id": 9,
+    "query": "帮我跑一下这个 pipeline",
+    "should_trigger": true
+  },
+  {
+    "id": 10,
+    "query": "执行流水线，分支是 hotfix-20260327",
+    "should_trigger": true
+  },
+  {
+    "id": 11,
+    "query": "创建一条新的 CICD 流水线",
+    "should_trigger": false
+  },
+  {
+    "id": 12,
+    "query": "分析一下这个流水线为什么运行了 30 分钟",
+    "should_trigger": false
+  },
+  {
+    "id": 13,
+    "query": "帮我查一下这个应用的信息，app_id 是 48291",
+    "should_trigger": false
+  },
+  {
+    "id": 14,
+    "query": "填写一下灰度发布单",
+    "should_trigger": false
+  },
+  {
+    "id": 15,
+    "query": "看看这次发布后 Pod 的状态",
+    "should_trigger": false
+  },
+  {
+    "id": 16,
+    "query": "提交灰度发布单",
+    "should_trigger": false
+  },
+  {
+    "id": 17,
+    "query": "为什么这个 pipeline 失败了",
+    "should_trigger": false
+  },
+  {
+    "id": 18,
+    "query": "查一下这个仓库对应的 PaaS 应用",
+    "should_trigger": false
+  },
+  {
+    "id": 19,
+    "query": "创建 prod 环境的流水线",
+    "should_trigger": false
+  },
+  {
+    "id": 20,
+    "query": "部署后服务是否正常",
+    "should_trigger": false
+  }
+]

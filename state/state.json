@@ -1,0 +1,24 @@
+{
+  "goal": "",
+  "phase": "intake",
+  "selected_persona": "pm",
+  "active_skills": [
+    "opc-harness"
+  ],
+  "last_report": "",
+  "recovery_note": "",
+  "last_change_id": "",
+  "last_capability": "",
+  "design_context_ready": false,
+  "design_map_path": "",
+  "paas_mcp_access_token": "",
+  "route_history": [],
+  "current_artifacts": {},
+  "pending_confirmations": [],
+  "dependency_status": {},
+  "handoff_payload": {},
+  "execution_trace_id": "",
+  "task_graph": [],
+  "memory_refs": [],
+  "persona_policy": {}
+}

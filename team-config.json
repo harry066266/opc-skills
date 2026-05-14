@@ -1,0 +1,77 @@
+{
+  "team_name": "OPCBuildTeam",
+  "description": "按 OPC build-product 流程：澄清需求 → 规划 → 设计/YAPI（按需）→ 实现 → 评审 → 报告；由 Router 统一产出 route contract 并协调交接。",
+  "agents": [
+    {
+      "name": "Router",
+      "role": "orchestrator",
+      "skills": ["opc-router", "opc-state"],
+      "config": {
+        "playbook": "playbooks/build-product.md",
+        "references": [
+          "references/route-contract.md",
+          "references/execution-model.md"
+        ],
+        "maintain_state": true
+      }
+    },
+    {
+      "name": "IntakePlanner",
+      "role": "requirements_and_planning",
+      "skills": ["opc-context-intake", "opc-planner"],
+      "config": {
+        "default_phase_after_intake": "plan",
+        "handoff_to": "Router"
+      }
+    },
+    {
+      "name": "DesignBridge",
+      "role": "design_context",
+      "skills": ["opc-design-context"],
+      "config": {
+        "design_map_path": "design/design-map.md",
+        "handoff_to": "InterfaceIntegrator"
+      }
+    },
+    {
+      "name": "InterfaceIntegrator",
+      "role": "yapi_and_api_evidence",
+      "skills": ["opc-tool-discovery", "opc-yapi"],
+      "config": {
+        "yapi_scenarios": ["gen", "analyze", "sync"],
+        "run_only_when_router_flags_yapi": true
+      }
+    },
+    {
+      "name": "Builder",
+      "role": "implementation",
+      "skills": [
+        "opc-builder",
+        "opc-branch-management",
+        "opc-git-commit-message"
+      ],
+      "config": {
+        "phase_target": "build",
+        "optional_company_git": true
+      }
+    },
+    {
+      "name": "Reviewer",
+      "role": "quality_gate",
+      "skills": ["opc-reviewer"],
+      "config": {
+        "phase_target": "review",
+        "separate_from_builder": true
+      }
+    },
+    {
+      "name": "Reporter",
+      "role": "delivery_summary",
+      "skills": ["opc-reporter"],
+      "config": {
+        "phase_target": "report",
+        "template_hint": "skills/opc-reporter/SKILL.md"
+      }
+    }
+  ]
+}
